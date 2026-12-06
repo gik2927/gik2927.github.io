@@ -1,0 +1,61 @@
+:root {
+  --color-fg: #ffffff;
+  --color-ink: #021a5c;
+  --color-accent: #43fcfe;
+  --color-accent-soft: #0dbbfc;
+  --color-panel: rgba(2, 20, 92, 0.72);
+  --navy: #161a6b;
+  --cyan: #77fefc;
+  --hot: #ff2d55;
+  --shade: rgba(2, 26, 92, 0.5);
+
+  --slope: 12deg;
+  --skew: calc(var(--slope) * -1);
+
+  --font-body: var(--font-pretendard), system-ui, sans-serif;
+  --font-head: var(--font-display), var(--font-pretendard), sans-serif;
+
+  --text-outline:
+    0 2px 0 var(--color-ink), 0 -2px 0 var(--color-ink), 2px 0 0 var(--color-ink), -2px 0 0 var(--color-ink),
+    2px 2px 0 var(--color-ink), -2px 2px 0 var(--color-ink), 2px -2px 0 var(--color-ink), -2px -2px 0 var(--color-ink),
+    0 4px 14px rgba(0, 0, 40, 0.45);
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --slope: 6deg;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --slope: 3deg;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #0003a2;
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+body {
+  position: relative;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}

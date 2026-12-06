@@ -1,0 +1,74 @@
+.hint {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 3;
+  display: block;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  outline: none;
+  transition: color 0.18s ease;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 0 var(--color-ink),
+    0 -1px 0 var(--color-ink),
+    1px 0 0 var(--color-ink),
+    -1px 0 0 var(--color-ink),
+    0 2px 8px rgba(0, 0, 40, 0.6);
+  transform: skewX(-12deg);
+}
+
+.key {
+  padding: 2px 6px 1px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: rgba(14, 18, 84, 0.6);
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 1px 4px rgba(0, 0, 40, 0.5);
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.to i {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.hint:hover,
+.hint:focus-visible {
+  color: #ffffff;
+}
+
+.hint:hover .key,
+.hint:focus-visible .key {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #0e1254;
+  text-shadow: none;
+}
+
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint,
+  .key {
+    transition: none;
+  }
+}

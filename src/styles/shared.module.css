@@ -1,0 +1,85 @@
+
+.stage {
+  --pad-y: clamp(28px, 6vh, 72px);
+  --stage-h: min(calc(100vh - var(--pad-y) * 2), 780px);
+  min-height: 100vh;
+  overflow: clip;
+  margin-inline: auto;
+  padding: var(--pad-y) clamp(20px, 5vw, 88px);
+  display: grid;
+  grid-template-columns: min(620px, 46vw) minmax(420px, 720px);
+  grid-template-rows: var(--stage-h);
+  justify-content: center;
+  align-items: start;
+}
+
+.header {
+  position: relative;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  left: -40px;
+  right: 0;
+  bottom: -14px;
+  height: 8px;
+  background: linear-gradient(90deg, transparent, var(--color-accent) 18%, var(--color-accent-soft) 70%, transparent);
+}
+
+.title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(56px, min(6.2vw, 12vh), 112px);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-shadow: var(--text-outline);
+}
+
+.sectionTitle {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: 0.02em;
+  text-shadow: var(--text-outline);
+}
+
+.rise {
+  animation-name: rise;
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.reveal {
+  composes: rise;
+  animation-delay: min(calc(var(--i, 0) * 70ms + 100ms), 1.2s);
+}
+
+.appear {
+  animation-name: rise;
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .appear {
+    animation: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .stage {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

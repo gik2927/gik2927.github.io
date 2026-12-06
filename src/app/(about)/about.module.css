@@ -1,0 +1,543 @@
+.page {
+  composes: stage from "../../styles/shared.module.css";
+  max-width: 1600px;
+  align-content: center;
+  gap: clamp(20px, 3vw, 48px);
+}
+
+.left {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vh, 44px);
+  min-width: 0;
+  transform: skewX(var(--skew));
+  transform-origin: left var(--stage-h);
+}
+
+.header {
+  composes: header from "../../styles/shared.module.css";
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.title {
+  composes: title from "../../styles/shared.module.css";
+}
+
+.card {
+  position: relative;
+  background: var(--color-panel);
+  backdrop-filter: blur(6px);
+  border-left: 6px solid var(--color-accent);
+  box-shadow: 10px 10px 0 rgba(2, 26, 92, 0.55);
+}
+
+.cardInner {
+  transform: skewX(calc(var(--skew) * -1));
+  padding: clamp(20px, 4vh, 44px) clamp(24px, 3.4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.8vh, 28px);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.avatar {
+  --avatar: clamp(76px, min(8vw, 13vh), 128px);
+  --cut: calc(var(--avatar) * 0.16);
+  --notch: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  position: relative;
+  flex: none;
+  width: var(--avatar);
+  aspect-ratio: 1;
+  margin: 0 8px 8px 0;
+}
+
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: 8px 8px;
+  background: var(--hot);
+  clip-path: var(--notch);
+}
+
+.avatarFrame {
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  background: var(--color-accent);
+  clip-path: var(--notch);
+}
+
+.avatarPhoto {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: var(--notch);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, var(--color-accent) 0%, var(--color-accent-soft) 45%, #0046bf 100%);
+}
+
+.avatarPhoto img {
+  object-fit: cover;
+}
+
+.avatarPhoto span {
+  font-family: var(--font-head);
+  font-size: clamp(40px, 4.4vw, 60px);
+  color: var(--color-fg);
+  text-shadow: var(--text-outline);
+}
+
+.nameBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 900;
+  font-size: clamp(36px, 4.6vw, 58px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.role {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-fg);
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vh, 12px);
+  font-weight: 600;
+  font-size: clamp(16px, 2.2vh, 19px);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--cyan);
+}
+
+.meta {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  white-space: pre-line;
+}
+
+.contactTitle {
+  composes: sectionTitle from "../../styles/shared.module.css";
+  margin-bottom: 14px;
+}
+
+.contactGrid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.postsBtn .contactInner {
+  padding: 16px 22px 16px 18px;
+}
+
+.postsBtn .contactLabel {
+  font-size: 15px;
+}
+
+.postsBtn .contactValue {
+  font-size: 17px;
+}
+
+.postsBtn .contactArrow {
+  font-size: 20px;
+}
+
+.contactBtn {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  transition: transform 0.18s ease;
+}
+
+.contactBtn::before {
+  content: "";
+  position: absolute;
+  inset: -4px -7px 4px 7px;
+  background: var(--hot);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.contactPlate {
+  --shine: rgba(255, 255, 255, 0.45);
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--navy);
+  border-left: 4px solid var(--cyan);
+  transition: background 0.18s ease;
+}
+
+.contactInner {
+  transform: skewX(calc(var(--skew) * -1));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 18px 12px 14px;
+}
+
+.contactLabel {
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  transition: color 0.18s ease;
+}
+
+.contactValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 15px;
+  transition: color 0.18s ease;
+}
+
+.contactArrow {
+  font-weight: 800;
+  color: var(--cyan);
+  transition:
+    color 0.18s ease,
+    translate 0.18s ease;
+}
+
+.contactBtn:hover,
+.contactBtn:focus-visible {
+  transform: translateX(4px);
+  z-index: 1;
+}
+
+.contactBtn:hover::before,
+.contactBtn:focus-visible::before {
+  opacity: 1;
+}
+
+.contactBtn:hover .contactPlate,
+.contactBtn:focus-visible .contactPlate {
+  --shine: rgba(67, 252, 254, 0.6);
+  background: #ffffff;
+}
+
+.contactBtn:hover .contactLabel,
+.contactBtn:focus-visible .contactLabel,
+.contactBtn:hover .contactValue,
+.contactBtn:focus-visible .contactValue,
+.contactBtn:hover .contactArrow,
+.contactBtn:focus-visible .contactArrow {
+  color: #000000;
+}
+
+.contactBtn:hover .contactArrow,
+.contactBtn:focus-visible .contactArrow {
+  translate: 3px 0;
+}
+
+.plate,
+.contactPlate {
+  overflow: hidden;
+}
+
+.plate {
+  --shine: rgba(67, 252, 254, 0.6);
+}
+
+.plate::after,
+.contactPlate::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, var(--shine) 50%, transparent);
+  transform: skewX(-20deg);
+  translate: -180% 0;
+  pointer-events: none;
+}
+
+.entry:hover .plate::after,
+.contactBtn:hover .contactPlate::after {
+  animation: shine 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes shine {
+  from {
+    translate: -180% 0;
+  }
+  to {
+    translate: 320% 0;
+  }
+}
+
+.reveal {
+  composes: reveal from "../../styles/shared.module.css";
+}
+
+.history {
+  position: sticky;
+  z-index: 1;
+  top: var(--pad-y);
+  height: var(--stage-h);
+  min-height: 360px;
+}
+
+.historyFrame {
+  height: 100%;
+}
+
+.group + .group {
+  margin-top: 40px;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-left: 6px;
+  transform: translateX(var(--x, 0px)) skewX(var(--skew));
+}
+
+.groupName {
+  composes: sectionTitle from "../../styles/shared.module.css";
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item {
+  composes: along from "../../components/DiagonalScroll.module.css";
+}
+
+.entry {
+  position: relative;
+  transform: skewX(var(--skew));
+  transform-origin: 0 0;
+  outline: none;
+  transition: transform 0.18s ease;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  inset: -4px -7px 4px 7px;
+  background: var(--hot);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.plate {
+  position: relative;
+  background: var(--navy);
+  transition: background 0.18s ease;
+}
+
+.content {
+  transform: skewX(var(--slope));
+  transform-origin: 0 0;
+  padding: clamp(10px, 1vw, 16px) 22px clamp(10px, 0.9vw, 14px) 18px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+}
+
+.itemTitle {
+  font-weight: 900;
+  font-size: clamp(19px, 1.4vw, 27px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--cyan);
+  transition: color 0.18s ease;
+}
+
+.period {
+  flex: none;
+  font-family: var(--font-head);
+  font-size: clamp(11px, 0.7vw, 13px);
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  opacity: 0.75;
+  transition: color 0.18s ease;
+}
+
+.band {
+  margin: 8px 0 0;
+  padding: 4px 14px;
+  transform: skewX(var(--skew));
+  background: var(--cyan);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: clamp(14px, 0.9vw, 17px);
+  text-align: center;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.band span {
+  display: inline-block;
+  transform: skewX(var(--slope));
+}
+
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s ease;
+}
+
+.more > div {
+  overflow: hidden;
+}
+
+.desc {
+  padding: 10px 4px 2px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #1a1a2e;
+}
+
+.entry:hover,
+.entry:focus-visible {
+  transform: translateX(6px) skewX(var(--skew)) scale(1.02);
+  z-index: 1;
+}
+
+.entry:hover::before,
+.entry:focus-visible::before {
+  opacity: 1;
+}
+
+.entry:hover .plate,
+.entry:focus-visible .plate {
+  background: #ffffff;
+}
+
+.entry:hover .itemTitle,
+.entry:focus-visible .itemTitle,
+.entry:hover .period,
+.entry:focus-visible .period {
+  color: #000000;
+}
+
+.entry:hover .band,
+.entry:focus-visible .band {
+  background: #000000;
+  color: #ffffff;
+}
+
+.entry:hover .more,
+.entry:focus-visible .more {
+  grid-template-rows: 1fr;
+}
+
+.entry:focus-visible,
+.entry:focus-visible::before,
+.entry:focus-visible .plate,
+.entry:focus-visible .itemTitle,
+.entry:focus-visible .period,
+.entry:focus-visible .band,
+.entry:focus-visible .more {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry,
+  .entry::before,
+  .plate,
+  .itemTitle,
+  .period,
+  .band,
+  .more,
+  .contactBtn,
+  .contactBtn::before,
+  .contactPlate,
+  .contactLabel,
+  .contactValue,
+  .contactArrow {
+    transition: none;
+  }
+  .entry:hover .plate::after,
+  .contactBtn:hover .contactPlate::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .page {
+    max-width: 760px;
+    align-content: start;
+    gap: 56px;
+  }
+  .left {
+    min-height: 0;
+    gap: 44px;
+    padding-inline: 16px;
+    transform: none;
+  }
+  .header,
+  .card,
+  .contact,
+  .postsNav {
+    transform: skewX(var(--skew));
+    transform-origin: center;
+  }
+  .history {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+  .historyFrame {
+    height: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .contactGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

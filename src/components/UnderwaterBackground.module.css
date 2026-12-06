@@ -1,0 +1,27 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #09f8fe 0%,
+    #0de7ff 6%,
+    #0fd4ff 11%,
+    #11aeff 17%,
+    #0e8df6 22%,
+    #0b7ce1 28%,
+    #0967d1 35%,
+    #0154c7 44%,
+    #0046bf 52%,
+    #0131ba 65%,
+    #0218b4 83%,
+    #0003a2 100%
+  );
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

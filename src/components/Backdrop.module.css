@@ -1,0 +1,22 @@
+.backdrop {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(8px, 2vh, 24px);
+  z-index: 0;
+  translate: calc(-50% - 0.09em) 0;
+  font-family: var(--font-head);
+  font-size: min(calc(92vw / (var(--len, 6) * 0.97 + 0.2)), 32vh);
+  line-height: 0.86;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, var(--alpha, 0.1));
+  transform: skewX(var(--skew));
+  transform-origin: center bottom;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1180px) {
+  .backdrop {
+    display: none;
+  }
+}

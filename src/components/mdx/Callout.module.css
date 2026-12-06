@@ -1,0 +1,43 @@
+.callout {
+  --c: var(--cyan);
+  margin: 28px 0;
+  padding: 16px 20px 16px 22px;
+  background: rgba(119, 254, 252, 0.07);
+  border-left: 5px solid var(--c);
+}
+
+.callout[data-type="warn"] {
+  --c: var(--hot);
+  background: rgba(255, 45, 85, 0.1);
+}
+
+.callout[data-type="tip"] {
+  --c: #9dff7a;
+  background: rgba(157, 255, 122, 0.08);
+}
+
+.callout .head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 6px;
+}
+
+.label {
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--c);
+}
+
+.head strong {
+  font-weight: 800;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
