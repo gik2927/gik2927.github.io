@@ -66,21 +66,21 @@ export default async function PostPage({ params }: Props) {
 
       {(older || newer) && (
         <nav className={styles.pager} aria-label="다른 글">
-          {newer ? (
-            <Link href={`/post/${newer.slug}`} className={styles.pagerLink} data-dir="newer">
+          {older ? (
+            <Link href={`/post/${older.slug}`} className={styles.pagerLink} data-dir="older">
               <span className={styles.pagerInner}>
-                <small>← NEWER</small>
-                <strong>{newer.title}</strong>
+                <small>← OLDER</small>
+                <strong>{older.title}</strong>
               </span>
             </Link>
           ) : (
             <span />
           )}
-          {older && (
-            <Link href={`/post/${older.slug}`} className={styles.pagerLink} data-dir="older">
+          {newer && (
+            <Link href={`/post/${newer.slug}`} className={styles.pagerLink} data-dir="newer">
               <span className={styles.pagerInner}>
-                <small>OLDER →</small>
-                <strong>{older.title}</strong>
+                <small>NEWER →</small>
+                <strong>{newer.title}</strong>
               </span>
             </Link>
           )}
